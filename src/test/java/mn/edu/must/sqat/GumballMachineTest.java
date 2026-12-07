@@ -8,6 +8,24 @@ import static org.junit.jupiter.api.Assertions.*;
 class GumballMachineTest {
 
     @Test
+    void initial_positiveGumballs_startsInIdle() {
+        GumballMachine m = new GumballMachine(3);
+
+        assertEquals(GumballMachine.State.IDLE, m.getState());
+        assertEquals(3, m.getGumballs());
+        assertFalse(m.hasCoin());
+    }
+
+    @Test
+    void initial_zeroGumballs_startsInSoldOut() {
+        GumballMachine m = new GumballMachine(0);
+
+        assertEquals(GumballMachine.State.SOLD_OUT, m.getState());
+        assertEquals(0, m.getGumballs());
+        assertFalse(m.hasCoin());
+    }
+
+    @Test
     void idle_insertCoin_transitionsToReady() {
         GumballMachine m = new GumballMachine(3);
 
